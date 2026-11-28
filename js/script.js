@@ -315,4 +315,10 @@ form.onsubmit = async function(e) {
 
         alert("Не удалось отправить заявку. Попробуйте ещё раз.");
     }
+/* линия у заголовков: запускаем по появлению .ph, а не самого скрытого .tr */
+document.querySelectorAll(".ph").forEach(function(p){
+ var t=p.querySelector(".tr");if(!t)return;
+ new IntersectionObserver(function(es,o){
+  if(es[0].isIntersecting){t.classList.add("in");o.disconnect()}
+ },{threshold:.3}).observe(p)});
 };
