@@ -260,8 +260,3 @@ body.dt #site{display:none}body.dt #pj{display:block;animation:up .8s var(--e) b
 .fl.has-file .file-clear {
     display: flex;
 }
-/* единая анимация линии у "Портфолио" и "Ещё проекты" */
-.ph .tr{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.45,.05,.25,1) .2s}
-.ph .tr.in{clip-path:inset(0)}
-.ph .tr::before,.ph .tr .sh{clip-path:none;transition:none}
-@media(prefers-reduced-motion:reduce){.ph .tr{clip-path:none}}
