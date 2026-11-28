@@ -48,10 +48,30 @@ addEventListener("hashchange",route);route();
 document.getElementById("bk").onclick=function(){closeP();try{if(location.hash)history.replaceState(null,"",location.href.split("#")[0])}catch(e){}};
 document.querySelectorAll(".pc").forEach(function(b){b.onclick=function(){openP(+b.dataset.n);try{history.pushState(null,"","#project-"+b.dataset.n)}catch(e){}}});
 /* squares: light up one by one, top to bottom */
-var cl=document.querySelector(".cl");
-if(cl&&!rm){var sq=[].slice.call(cl.querySelectorAll("i")),sk=-1,st=0;
- var sstep=function(){sq.forEach(function(e){e.classList.remove("on")});sk=(sk+1)%sq.length;sq[sk].classList.add("on")};
- new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!st){sstep();st=setInterval(sstep,1300)}}else if(st){clearInterval(st);st=0;sq.forEach(function(e){e.classList.remove("on")});sk=-1}},{threshold:.25}).observe(cl)}
+/* notepad: corner fold */
+(function(){var nb=document.querySelector(".nb");if(!nb)return;
+ var sh=nb.querySelector(".sheet"),sv=nb.querySelector(".fl"),pa=sv.querySelector("path"),cr=sv.querySelector("rect"),gr=sv.querySelector("linearGradient"),
+ reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,f=reduce?1:0,raf=0,t0=0;
+ /* цикл, мс: ровная страница -> пружинный загиб -> держим -> плавно разгибается */
+ var FLAT=1000,FOLD=2000,HOLD=1800,OPEN=1400,LOOP=FLAT+FOLD+HOLD+OPEN;
+ function fv(t){t%=LOOP;if(t<FLAT)return 0;t-=FLAT;
+  if(t<FOLD){var x=t/FOLD;return 1-Math.exp(-6*x)*Math.cos(14*x)}   /* пружина с перелётом */
+  t-=FOLD;if(t<HOLD)return 1;t-=HOLD;var k=t/OPEN;return 1-k*k*(3-2*k)}
+ function draw(){var W=nb.offsetWidth,H=nb.offsetHeight;if(!W||!H)return;
+  sv.setAttribute("viewBox","0 0 "+W+" "+H);cr.setAttribute("width",W);cr.setAttribute("height",H);
+  var s=Math.max(0,W*.17*f);
+  if(s<1){sh.style.clipPath="none";pa.setAttribute("d","");return}
+  var tx=W-s,ty=H-s,rr=Math.min(22,s/2),pc=function(a,b){return(a/W*100).toFixed(3)+"% "+(b/H*100).toFixed(3)+"%"};
+  sh.style.clipPath="polygon("+pc(0,0)+","+pc(W,0)+","+pc(W,ty)+","+pc(tx,H)+","+pc(0,H)+")";
+  pa.setAttribute("d","M"+W+" "+ty+"L"+(tx+rr)+" "+ty+"Q"+tx+" "+ty+" "+tx+" "+(ty+rr)+"L"+tx+" "+H+"Z");
+  gr.setAttribute("x1",W-s/2);gr.setAttribute("y1",H-s/2);gr.setAttribute("x2",tx);gr.setAttribute("y2",ty)}
+ function tick(now){f=fv(now-t0);draw();raf=requestAnimationFrame(tick)}
+ addEventListener("resize",draw);addEventListener("load",draw);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+ if(!reduce)new IntersectionObserver(function(es){var r=es[0].intersectionRatio;
+  if(r>=.4&&!raf){t0=performance.now();raf=requestAnimationFrame(tick)}
+  else if(r===0&&raf){cancelAnimationFrame(raf);raf=0;f=0;draw()}},{threshold:[0,.4]}).observe(nb);
+ draw()})();
 /* price count-up */
 var pn=document.getElementById("pn"),pc=document.querySelector(".pcard");
 if(pn&&pc&&!rm){pn.textContent=(100000).toLocaleString("ru-RU");var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();var t0=performance.now()+500,D=2400;(function s(t){var k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3),v=k<1?Math.round((100000-20000*e)/100)*100:80000;pn.textContent=v.toLocaleString("ru-RU");if(k<1)requestAnimationFrame(s)})(performance.now())}},{threshold:.6});io2.observe(pc)}
