@@ -50,7 +50,7 @@ document.querySelectorAll(".pc").forEach(function(b){b.onclick=function(){openP(
 /* squares: light up one by one, top to bottom */
 /* notepad: corner fold */
 (function(){var nb=document.querySelector(".nb");if(!nb)return;
- var sh=nb.querySelector(".sheet"),sv=nb.querySelector(".fl"),pa=sv.querySelector("path"),cr=sv.querySelector("rect"),gr=sv.querySelector("linearGradient"),
+ var sh=nb.querySelector(".sheet"),sv=nb.querySelector(".nbf"),pa=sv.querySelector("path"),cr=sv.querySelector("rect"),gr=sv.querySelector("linearGradient"),
  reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,f=reduce?1:0,raf=0,t0=0;
  /* цикл, мс: ровная страница -> пружинный загиб -> держим -> плавно разгибается */
  var FLAT=1000,FOLD=2000,HOLD=1800,OPEN=1400,LOOP=FLAT+FOLD+HOLD+OPEN;
