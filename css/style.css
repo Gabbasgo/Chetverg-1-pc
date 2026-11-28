@@ -1,5 +1,6 @@
 
 @font-face{font-family:Coolvetica;src:url(../assets/fonts/CoolveticaCrammed.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Montserrat;src:url(../assets/fonts/Montserrat-Variable.woff) format("woff");font-weight:300 700;font-style:normal;font-display:swap}
 :root{--o:#D27747;--g:#90AD81;--d:#2E2E2E;--w:#fff;--cr:#FDFFEF;--f:Montserrat,"Segoe UI",Arial,sans-serif;--h:Coolvetica,Impact,"Arial Narrow",sans-serif;--e:cubic-bezier(.22,.8,.24,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));background:var(--d)}
 *,*::before,*::after{box-sizing:border-box}
