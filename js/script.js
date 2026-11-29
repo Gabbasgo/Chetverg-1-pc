@@ -119,9 +119,6 @@ fileClear.addEventListener("click", function(e) {
 });
 
 
-// ======================================
-// 2. ФОРМАТИРОВАНИЕ ТЕЛЕФОНА
-// ======================================
 
 // ======================================
 // 2. ФОРМАТИРОВАНИЕ ТЕЛЕФОНА
@@ -132,23 +129,19 @@ function formatRussianPhone(value) {
 
     if (!digits) return "";
 
-    // Если номер начинается с 8 — заменяем на 7
-    if (digits.startsWith("8")) {
-        digits = "7" + digits.slice(1);
+    // Убираем первую цифру, если это 7 или 8
+    if (digits.startsWith("7") || digits.startsWith("8")) {
+        digits = digits.slice(1);
     }
-    // Если пользователь вводит номер с 9 — добавляем 7
-    else if (digits.startsWith("9")) {
-        digits = "7" + digits;
-    }
-    // Если номер начинается с 7, оставляем как есть
 
-    // Ограничиваем до 11 цифр
-    digits = digits.slice(0, 11);
+    // Оставляем максимум 10 цифр номера
+    digits = digits.slice(0, 10);
 
-    return "+" + digits;
+    // Всегда добавляем +7
+    return "+7" + digits;
 }
 
-// Форматируем номер при вводе
+// Форматирование при вводе
 phoneInput.addEventListener("input", function() {
     this.value = formatRussianPhone(this.value);
 
@@ -171,6 +164,7 @@ phoneInput.addEventListener("blur", function() {
         this.setCustomValidity("");
     }
 });
+
 // ======================================
 // 3. ЗАГЛАВНЫЕ БУКВЫ В ИМЕНИ
 // ======================================
