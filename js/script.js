@@ -269,7 +269,7 @@ form.onsubmit = async function(e) {
     }
 };
 
-// Исправляем номер, когда человек покидает поле
+/*// Исправляем номер, когда человек покидает поле
 phoneInput.addEventListener("blur", normalizePhone);
 var forminit = new Forminit();
 var FORM_ID = "s1m4qo2qifu";
@@ -316,3 +316,4 @@ form.onsubmit = async function(e) {
         alert("Не удалось отправить заявку. Попробуйте ещё раз.");
     }
 };
+*/
