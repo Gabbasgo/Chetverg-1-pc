@@ -191,29 +191,38 @@ nameInput.addEventListener("input", function() {
 form.onsubmit = async function(e) {
     e.preventDefault();
 
-    // Проверяем телефон перед отправкой
+    // Получаем только цифры из введённого номера
     var digits = phoneInput.value.replace(/\D/g, "");
 
-    if (digits.length !== 11 || !digits.startsWith("7")) {
-        phoneInput.setCustomValidity(
-            "Введите корректный номер из 11 цифр."
-        );
+    // Убираем начальную 7 или 8, если она уже есть
+    if (digits.startsWith("7") || digits.startsWith("8")) {
+        digits = digits.slice(1);
+    }
 
+    // Должно остаться ровно 10 цифр
+    if (digits.length !== 10) {
+        phoneInput.setCustomValidity(
+            "Введите корректный номер из 10 цифр."
+        );
         phoneInput.reportValidity();
         phoneInput.focus();
-
         return;
     }
 
     phoneInput.setCustomValidity("");
 
-    var g = this.querySelector(".go");
+    // Формируем номер строго в формате E.164
+    var normalizedPhone = "+7" + digits;
 
+    var g = this.querySelector(".go");
     g.disabled = true;
     g.textContent = "Отправляем…";
 
     try {
         var formData = new FormData(this);
+
+        // Принудительно записываем правильный формат в запрос
+        formData.set("fi-sender-phone", normalizedPhone);
 
         var result = await forminit.submit(FORM_ID, formData);
 
@@ -221,27 +230,25 @@ form.onsubmit = async function(e) {
             throw new Error(result.error.message || "Ошибка отправки");
         }
 
-      g.textContent = "Спасибо. Скоро вернёмся!";
-g.classList.add("sent");
+        g.textContent = "Спасибо. Скоро вернёмся!";
+        g.classList.add("sent");
 
-form.reset();
+        form.reset();
+        setFileState();
 
-// Возвращаем исходный вид поля файла
-setFileState();
-
-// Через 1,5 секунды возвращаем кнопку
-setTimeout(function() {
-    g.textContent = "Получить расчёт";
-    g.disabled = false;
-    g.classList.remove("sent");
-}, 2000);
+        setTimeout(function() {
+            g.textContent = "Получить расчёт";
+            g.disabled = false;
+            g.classList.remove("sent");
+        }, 2000);
 
     } catch (error) {
-    console.error("Forminit error:", error);
+        console.error("Forminit error:", error);
 
-    g.disabled = false;
-    g.textContent = "Получить расчёт";
+        g.disabled = false;
+        g.textContent = "Получить расчёт";
 
-    alert("Ошибка отправки: " + (error.message || String(error)));
-}
+        alert("Ошибка отправки: " + (error.message || String(error)));
+    }
 };
+
