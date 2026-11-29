@@ -266,7 +266,3 @@ body.dt #site{display:none}body.dt #pj{display:block;animation:up .8s var(--e) b
 .fl.has-file .file-clear {
     display: flex;
 }
-.mo .hd{
-  font-size: 88px;
-  letter-spacing: -0.025em;
-}
