@@ -267,11 +267,11 @@ setTimeout(function() {
 }, 2000);
 
     } catch (error) {
-        console.error("Forminit error:", error);
+    console.error("Forminit error:", error);
 
-        g.disabled = false;
-        g.textContent = "Получить расчёт";
+    g.disabled = false;
+    g.textContent = "Получить расчёт";
 
-        alert("Не удалось отправить заявку. Попробуйте ещё раз.");
-    }
+    alert("Ошибка отправки: " + (error.message || String(error)));
+}
 };
