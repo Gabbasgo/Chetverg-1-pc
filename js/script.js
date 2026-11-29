@@ -123,57 +123,35 @@ fileClear.addEventListener("click", function(e) {
 // 2. ФОРМАТИРОВАНИЕ ТЕЛЕФОНА
 // ======================================
 
+// ======================================
+// 2. ФОРМАТИРОВАНИЕ ТЕЛЕФОНА
+// ======================================
+
 function formatRussianPhone(value) {
     var digits = value.replace(/\D/g, "");
 
     if (!digits) return "";
 
-    // 8 в начале заменяем на 7
+    // Если номер начинается с 8 — заменяем на 7
     if (digits.startsWith("8")) {
         digits = "7" + digits.slice(1);
     }
-
-    // Если номер начинается с 9 — добавляем 7
+    // Если пользователь вводит номер с 9 — добавляем 7
     else if (digits.startsWith("9")) {
         digits = "7" + digits;
     }
+    // Если номер начинается с 7, оставляем как есть
 
-    // Ограничиваем номер 11 цифрами
+    // Ограничиваем до 11 цифр
     digits = digits.slice(0, 11);
 
-    // Формируем красивое отображение
-    var result = "+7";
-
-    if (digits.length > 1) {
-        result += " (" + digits.slice(1, 4);
-    }
-
-    if (digits.length >= 4) {
-        result += ")";
-    }
-
-    if (digits.length > 4) {
-        result += " " + digits.slice(4, 7);
-    }
-
-    if (digits.length > 7) {
-        result += "-" + digits.slice(7, 9);
-    }
-
-    if (digits.length > 9) {
-        result += "-" + digits.slice(9, 11);
-    }
-
-    return result;
+    return "+" + digits;
 }
 
 // Форматируем номер при вводе
 phoneInput.addEventListener("input", function() {
-    var formatted = formatRussianPhone(this.value);
+    this.value = formatRussianPhone(this.value);
 
-    this.value = formatted;
-
-    // Проверяем количество цифр
     var digits = this.value.replace(/\D/g, "");
 
     if (digits.length === 11 && digits.startsWith("7")) {
@@ -193,8 +171,6 @@ phoneInput.addEventListener("blur", function() {
         this.setCustomValidity("");
     }
 });
-
-
 // ======================================
 // 3. ЗАГЛАВНЫЕ БУКВЫ В ИМЕНИ
 // ======================================
