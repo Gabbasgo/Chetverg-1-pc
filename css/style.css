@@ -15,7 +15,13 @@ a{color:inherit;text-decoration:none}img,svg{display:block}
 .rv.in.l,.rv.in.r,.rv.in.z{transform:none}
 .sh{display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--e) .2s}.in .sh,.sh.in{clip-path:inset(0)}
 h2{font-weight:300;font-size:36px;line-height:1.2;text-transform:uppercase;margin:0}
-.hd{font:400 112px/1 var(--h);color:var(--o);margin:0;text-transform:none}
+.hd{
+  font:400 100px/1 var(--h);
+  letter-spacing:-0.025em;
+  color:var(--o);
+  margin:0;
+  text-transform:none;
+}
 /* header+hero */
 .hero{position:relative;aspect-ratio:16/9;color:#fff;overflow:hidden;container-type:inline-size}
 .hbg{position:absolute;inset:0;background:url(../assets/img/hero.jpg) center/100% 100%}
@@ -60,7 +66,7 @@ html.intro{overflow:hidden}html.intro .hcv{opacity:1}html.intro .hlg,html.intro 
 .st b{display:block;font:400 48px/1.15 var(--f);font-weight:400}.st span{display:block;font-size:15px;line-height:1.25;max-width:260px;margin:0 auto}.st>div:nth-child(2) span{max-width:380px}
 /* about */
 .ab{display:grid;grid-template-columns:400px minmax(0,1fr);padding-top:60px;padding-bottom:80px;column-gap:170px;align-content:center;min-height:var(--sh,100vh)}
-.ab .hd{font-size:100px;margin-bottom:34px;word-spacing:.22em}.nr{display:inline-block;transform:scaleX(.92);transform-origin:0 0}
+.ab .hd{font-size:88px;margin-bottom:34px;word-spacing:.22em}.nr{display:inline-block;transform:scaleX(.92);transform-origin:0 0}
 .ab p{font-size:15px;line-height:1.65;margin:0 0 28px;font-weight:300}.ab b{font-weight:600}
 /* notepad card */
 .nb{position:relative;align-self:stretch;margin-top:40px;min-height:560px}
@@ -162,7 +168,7 @@ form{display:flex;flex-direction:column;gap:20px}
 .mo,.pr{display:flex;flex-direction:column;justify-content:center;min-height:var(--sh,100vh)}
 .ct{align-content:center;min-height:var(--sh,100vh)}
 .mo{padding-top:24px;padding-bottom:24px}.mo .ph{padding-top:0}.pr{padding-top:90px;padding-bottom:100px;justify-content:flex-end}.ct{padding-top:100px;padding-bottom:90px;align-content:start;min-height:0}
-.mo .mg{margin-top:30px}.ph .hd{font-size:190px}.ph{align-items:baseline}
+.mo .mg{margin-top:30px}.ph .hd{font-size:160px;letter-spacing:-0.035em}.ph{align-items:baseline}
 .ph .tr{flex:1 1 0;min-width:0;width:auto;margin:0 0 0 60px;position:relative;overflow:hidden;transform:translateY(1px)}
 .ph .tr .sh{position:absolute;right:0;top:0;width:783px;transition-delay:.7s}
 .ph .tr::before{content:"";position:absolute;left:0;right:783px;bottom:.8px;height:2px;background:repeating-linear-gradient(270deg,currentColor 0 1.4935px,transparent 1.4935px 4.4815px,currentColor 4.4815px 5.976px);clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--e) .2s}
@@ -259,4 +265,8 @@ body.dt #site{display:none}body.dt #pj{display:block;animation:up .8s var(--e) b
 /* Когда файл прикреплён — появляется крестик */
 .fl.has-file .file-clear {
     display: flex;
+}
+.mo .hd{
+  font-size: 88px;
+  letter-spacing: -0.025em;
 }
