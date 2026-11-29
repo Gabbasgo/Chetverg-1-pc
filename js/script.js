@@ -251,13 +251,20 @@ form.onsubmit = async function(e) {
             throw new Error(result.error.message || "Ошибка отправки");
         }
 
-        g.textContent = "Спасибо. Скоро вернёмся!";
-        g.classList.add("sent");
+      g.textContent = "Спасибо. Скоро вернёмся!";
+g.classList.add("sent");
 
-        form.reset();
+form.reset();
 
-        // Возвращаем исходный вид поля файла
-        setFileState();
+// Возвращаем исходный вид поля файла
+setFileState();
+
+// Через 1,5 секунды возвращаем кнопку
+setTimeout(function() {
+    g.textContent = "Получить расчёт";
+    g.disabled = false;
+    g.classList.remove("sent");
+}, 2000);
 
     } catch (error) {
         console.error("Forminit error:", error);
@@ -269,7 +276,7 @@ form.onsubmit = async function(e) {
     }
 };
 
-// Исправляем номер, когда человек покидает поле
+/*// Исправляем номер, когда человек покидает поле
 phoneInput.addEventListener("blur", normalizePhone);
 var forminit = new Forminit();
 var FORM_ID = "s1m4qo2qifu";
@@ -315,4 +322,4 @@ form.onsubmit = async function(e) {
 
         alert("Не удалось отправить заявку. Попробуйте ещё раз.");
     }
-};
+};*/
