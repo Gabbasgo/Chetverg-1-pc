@@ -66,7 +66,7 @@ html.intro{overflow:hidden}html.intro .hcv{opacity:1}html.intro .hlg,html.intro 
 .st b{display:block;font:400 48px/1.15 var(--f);font-weight:400}.st span{display:block;font-size:15px;line-height:1.25;max-width:260px;margin:0 auto}.st>div:nth-child(2) span{max-width:380px}
 /* about */
 .ab{display:grid;grid-template-columns:400px minmax(0,1fr);padding-top:60px;padding-bottom:80px;column-gap:170px;align-content:center;min-height:var(--sh,100vh)}
-.ab .hd{font-size:88px;margin-bottom:34px;word-spacing:.22em}.nr{display:inline-block;transform:scaleX(.92);transform-origin:0 0}
+.ab .hd{font-size:88px;margin-bottom:34px;word-spacing:.22em}.nr{display:inline-block;transform:scaleX(.86);transform-origin:0 0;margin-right:-35px;}
 .ab p{font-size:15px;line-height:1.65;margin:0 0 28px;font-weight:300}.ab b{font-weight:600}
 /* notepad card */
 .nb{position:relative;align-self:stretch;margin-top:40px;min-height:560px}
