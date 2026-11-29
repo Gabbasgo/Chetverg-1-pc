@@ -268,17 +268,18 @@ body.dt #site{display:none}body.dt #pj{display:block;animation:up .8s var(--e) b
 }
 /* Заголовки портфолио и дополнительных проектов */
 .ph .hd{
-  font-size: 145px;
+  font-size: 135px;
   letter-spacing: -0.035em;
 }
 
 .mo .hd{
   font-size: 110px;
-  letter-spacing: -0.021em;
+  letter-spacing: -0.035em;
 }
 .ph .hd span,
 .mo .hd span{
   display: inline-block;
-  transform: scaleX(0.91);
+  transform: scaleX(0.92);
   transform-origin: left center;
+  margin-right: -55px;
 }
