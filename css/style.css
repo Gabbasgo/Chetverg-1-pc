@@ -273,6 +273,12 @@ body.dt #site{display:none}body.dt #pj{display:block;animation:up .8s var(--e) b
 }
 
 .mo .hd{
-  font-size: 78px;
-  letter-spacing: -0.035em;
+  font-size: 90px;
+  letter-spacing: -0.025em;
+}
+.ph .hd span,
+.mo .hd span{
+  display: inline-block;
+  transform: scaleX(0.92);
+  transform-origin: left center;
 }
