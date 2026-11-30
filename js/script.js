@@ -76,194 +76,110 @@ document.querySelectorAll(".pc").forEach(function(b){b.onclick=function(){openP(
 var pn=document.getElementById("pn"),pc=document.querySelector(".pcard");
 if(pn&&pc&&!rm){pn.textContent=(100000).toLocaleString("ru-RU");var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();var t0=performance.now()+500,D=2400;(function s(t){var k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3),v=k<1?Math.round((100000-20000*e)/100)*100:80000;pn.textContent=v.toLocaleString("ru-RU");if(k<1)requestAnimationFrame(s)})(performance.now())}},{threshold:.6});io2.observe(pc)}
 /* form */
-/* form */
+/* form — Formspree */
 var form = document.getElementById("fm");
 
-var fileInput = document.getElementById("fi");
-var fileName = document.getElementById("fn");
-var fileClear = document.getElementById("fileClear");
+if (form) {
+    var phoneInput = form.querySelector('[name="phone"]');
+    var nameInput = form.querySelector('[name="name"]');
+    var submitButton = form.querySelector(".go");
+    var formStatus = form.querySelector(".form-status");
+    var FORM_ENDPOINT = "https://formspree.io/f/xwlodnjn";
 
-var phoneInput = form.querySelector('[name="fi-sender-phone"]');
-var nameInput = form.querySelector('[name="fi-sender-firstName"]');
-
-var FORM_ENDPOINT = "https://formsubmit.app/f/6n7h27zrpp";
-
-// ======================================
-// 1. ПРИКРЕПЛЕНИЕ И УДАЛЕНИЕ ФАЙЛА
-// ======================================
-
-function setFileState() {
-    var file = fileInput.files[0];
-
-    if (file) {
-        fileName.textContent = file.name;
-        fileInput.closest(".fl").classList.add("has-file");
-    } else {
-        fileName.innerHTML = "Прикрепить<br>план участка";
-        fileInput.closest(".fl").classList.remove("has-file");
-    }
-}
-
-// Когда пользователь выбирает файл
-fileInput.addEventListener("change", setFileState);
-
-// Когда пользователь нажимает на крестик
-fileClear.addEventListener("click", function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-
-    fileInput.value = "";
-    setFileState();
-});
-
-
-
-// ======================================
-// 2. ФОРМАТИРОВАНИЕ ТЕЛЕФОНА
-// ======================================
-
-function formatRussianPhone(value) {
-    var digits = value.replace(/\D/g, "");
-
-    if (!digits) return "";
-
-    // Убираем первую цифру, если это 7 или 8
-    if (digits.startsWith("7") || digits.startsWith("8")) {
-        digits = digits.slice(1);
-    }
-
-    // Оставляем максимум 10 цифр номера
-    digits = digits.slice(0, 10);
-
-    // Всегда добавляем +7
-    return "+7" + digits;
-}
-
-// Форматирование при вводе
-phoneInput.addEventListener("input", function() {
-    this.value = formatRussianPhone(this.value);
-
-    var digits = this.value.replace(/\D/g, "");
-
-    if (digits.length === 11 && digits.startsWith("7")) {
-        this.setCustomValidity("");
-    } else {
-        this.setCustomValidity("Введите корректный номер из 11 цифр.");
-    }
-});
-
-// Проверка при потере фокуса
-phoneInput.addEventListener("blur", function() {
-    var digits = this.value.replace(/\D/g, "");
-
-    if (digits.length !== 11 || !digits.startsWith("7")) {
-        this.setCustomValidity("Введите корректный номер из 11 цифр.");
-    } else {
-        this.setCustomValidity("");
-    }
-});
-
-// ======================================
-// 3. ЗАГЛАВНЫЕ БУКВЫ В ИМЕНИ
-// ======================================
-
-nameInput.addEventListener("input", function() {
-    var start = this.selectionStart;
-    var end = this.selectionEnd;
-
-    this.value = this.value.replace(
-        /(^|[\s-])([а-яёa-z])/giu,
-        function(match, separator, letter) {
-            return separator + letter.toLocaleUpperCase("ru-RU");
+    function formatRussianPhone(value) {
+        var digits = value.replace(/\\D/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("7") || digits.startsWith("8")) {
+            digits = digits.slice(1);
         }
-    );
-
-    this.setSelectionRange(start, end);
-});
-
-
-// ======================================
-// 4. ОТПРАВКА ФОРМЫ
-// ======================================
-
-form.onsubmit = async function(e) {
-    e.preventDefault();
-
-    // Получаем только цифры из введённого номера
-    var digits = phoneInput.value.replace(/\D/g, "");
-
-    // Убираем начальную 7 или 8, если она уже есть
-    if (digits.startsWith("7") || digits.startsWith("8")) {
-        digits = digits.slice(1);
+        return "+7" + digits.slice(0, 10);
     }
 
-    // Должно остаться ровно 10 цифр
-    if (digits.length !== 10) {
-        phoneInput.setCustomValidity(
-            "Введите корректный номер из 10 цифр."
+    phoneInput.addEventListener("input", function() {
+        this.value = formatRussianPhone(this.value);
+        var digits = this.value.replace(/\\D/g, "");
+        this.setCustomValidity(
+            digits.length === 11 && digits.startsWith("7")
+                ? ""
+                : "Введите корректный номер из 11 цифр."
         );
-        phoneInput.reportValidity();
-        phoneInput.focus();
-        return;
-    }
+    });
 
-    phoneInput.setCustomValidity("");
+    phoneInput.addEventListener("blur", function() {
+        var digits = this.value.replace(/\\D/g, "");
+        this.setCustomValidity(
+            digits.length === 11 && digits.startsWith("7")
+                ? ""
+                : "Введите корректный номер из 11 цифр."
+        );
+    });
 
-    // Формируем номер строго в формате E.164
-    var normalizedPhone = "+7" + digits;
+    nameInput.addEventListener("input", function() {
+        var start = this.selectionStart;
+        var end = this.selectionEnd;
+        this.value = this.value.replace(
+            /(^|[\\s-])([а-яёa-z])/giu,
+            function(match, separator, letter) {
+                return separator + letter.toLocaleUpperCase("ru-RU");
+            }
+        );
+        this.setSelectionRange(start, end);
+    });
 
-    var g = this.querySelector(".go");
-    g.disabled = true;
-    g.textContent = "Отправляем…";
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
 
-    try {
-        var formData = new FormData(this);
+        var digits = phoneInput.value.replace(/\\D/g, "");
+        if (digits.length !== 11 || !digits.startsWith("7")) {
+            phoneInput.setCustomValidity("Введите корректный номер из 10 цифр.");
+            phoneInput.reportValidity();
+            phoneInput.focus();
+            return;
+        }
+        phoneInput.setCustomValidity("");
 
-        // Принудительно записываем правильный формат в запрос
-        formData.set("fi-sender-phone", normalizedPhone);
+        var data = new FormData(form);
+        data.set("phone", "+7" + digits.slice(1));
 
-        var response = await fetch(FORM_ENDPOINT, {
-    method: "POST",
-    body: formData,
-    headers: {
-        "Accept": "application/json"
-    }
-});
+        submitButton.disabled = true;
+        submitButton.textContent = "Отправляем…";
+        formStatus.textContent = "";
+        formStatus.classList.remove("visible");
 
-var result = await response.json();
+        try {
+            var response = await fetch(FORM_ENDPOINT, {
+                method: "POST",
+                body: data,
+                headers: { "Accept": "application/json" }
+            });
 
-if (!response.ok || !result.ok) {
-    throw new Error(
-        result.error?.message || "Ошибка отправки формы"
-    );
+            var result = await response.json();
+
+            if (!response.ok || result.ok !== true) {
+                var details = result && result.errors
+                    ? result.errors.map(function(item) { return item.message; }).join(" ")
+                    : "Не удалось отправить заявку. Попробуйте ещё раз.";
+                throw new Error(details);
+            }
+
+            form.reset();
+            submitButton.textContent = "Заявка отправлена";
+            submitButton.classList.add("sent");
+            formStatus.textContent = "Спасибо! Мы скоро свяжемся с вами.";
+            formStatus.classList.add("visible");
+
+            setTimeout(function() {
+                submitButton.textContent = "Получить расчёт";
+                submitButton.disabled = false;
+                submitButton.classList.remove("sent");
+            }, 3500);
+
+        } catch (error) {
+            console.error("Formspree error:", error);
+            submitButton.disabled = false;
+            submitButton.textContent = "Получить расчёт";
+            formStatus.textContent = error.message || "Не удалось отправить заявку. Попробуйте ещё раз.";
+            formStatus.classList.add("visible");
+        }
+    });
 }
-var result = await response.json();
-
-if (!response.ok || !result.ok) {
-    throw new Error(
-        result.error?.message || "Ошибка отправки формы"
-    );
-}
-
-        g.textContent = "Спасибо. Скоро вернёмся!";
-        g.classList.add("sent");
-
-        form.reset();
-        setFileState();
-
-        setTimeout(function() {
-            g.textContent = "Получить расчёт";
-            g.disabled = false;
-            g.classList.remove("sent");
-        }, 2000);
-
-    } catch (error) {
-        console.error("FormSubmit error:", error);
-
-        g.disabled = false;
-        g.textContent = "Получить расчёт";
-
-        alert("Ошибка отправки: " + (error.message || String(error)));
-    }
-};
-
