@@ -219,44 +219,20 @@
  <p class="rv" style="--dl:100">Прикрепите кадастровый номер или план участка — подготовим состав концепции и расчёт</p>
  <div class="ms rv" style="--dl:200"><a href="https://t.me/wood_kidy" target="_blank" rel="noopener noreferrer">Telegram</a><a class="b2" href="tel:+79991326294">+7 (999) 132-62-94</a><a href="https://max.ru/u/f9LHodD0cOJW_XgCs06PhGCHdus2CQdsRutQPateyyaUh7lGr0Aqu-YKbD0" target="_blank" rel="noopener noreferrer">MAX</a><a class="b4" href="mailto:murat.bogdanof@yandex.ru">murat.bogdanof@yandex.ru</a></div></div>
  <form id="fm" class="rv" style="--dl:150"
-      action="https://formsubmit.app/f/6n7h27zrpp"
-      method="POST"
-      enctype="multipart/form-data">
-  <input class="in1" name="fi-sender-firstName" placeholder="Имя" required><input class="in1" placeholder="Телефон" type="tel" inputmode="tel" name="fi-sender-phone" autocomplete="tel" required><label class="cons"><input type="checkbox" name="fi-checkbox-consent" required><i></i><span>Я согласен на обработку (передачу) персональных данных</span></label>
- <div class="row">
-  <input
-    class="in1"
-    name="fi-text-cadastral_number"
-    placeholder="Кадастровый номер"
-  >
-  <em>или</em>
-  <label class="fl">
-    <input
-      type="file"
-      id="fi"
-      name="fi-file-attachment"
-      accept=".pdf,.jpg,.jpeg,.png"
-    >
-    <!-- Иконка скрепки -->
-    <svg class="file-icon" viewBox="0 0 24 24">
-      <path d="M17 8v8.5a5 5 0 0 1-10 0V6.5a3.2 3.2 0 0 1 6.4 0v9a1.4 1.4 0 0 1-2.8 0V8.5"/>
-    </svg>
-    <!-- Кнопка удаления файла -->
-    <button
-      type="button"
-      id="fileClear"
-      class="file-clear"
-      aria-label="Удалить прикреплённый файл"
-    >
-      <svg viewBox="0 0 24 24">
-        <path d="M6 6L18 18M18 6L6 18"/>
-      </svg>
-    </button>
-    <span id="fn">Прикрепить<br>план участка</span>
+      action="https://formspree.io/f/xwlodnjn"
+      method="POST">
+  <input class="in1" type="text" name="name" placeholder="Имя" autocomplete="name" required>
+  <input class="in1" type="tel" inputmode="tel" name="phone" placeholder="Телефон" autocomplete="tel" required>
+  <input class="in1" type="email" name="email" placeholder="Почта" autocomplete="email" required>
+  <label class="cons">
+    <input type="checkbox" name="consent" value="Согласие дано" required>
+    <i></i>
+    <span>Я согласен на обработку (передачу) персональных данных</span>
   </label>
-</div>
-  <button class="go" type="submit">Получить расчёт</button><p class="fnote"><span>—&nbsp; для получения обратной связи достаточно заполнить пункты “Имя” и “Телефон”</p>
- </form>
+  <button class="go" type="submit">Получить расчёт</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+  <p class="fnote">— для получения обратной связи заполните имя, телефон и почту</p>
+</form>
 </section>
 <div class="fd rv"></div>
 <footer class="ft">Бюро «Четверг» · ИП Богданов М.А.<br>ИНН 027618090387 · ОГРНИП 325028000130243<br>© 2026</footer>
