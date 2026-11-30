@@ -159,7 +159,7 @@ form{display:flex;flex-direction:column;gap:12px}
 .in1{height:58px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;font:300 15px var(--f);padding:0 22px;width:100%;transition:border-color .3s,background .3s}
 .in1::placeholder{color:#fff;opacity:.9}
 .in1:focus{border-color:var(--g);background:rgba(144,173,129,.08);outline:none}
-.go{height:52px;margin-top:5px;border:0;border-radius:14px;background:var(--g);color:#fff;font:600 17px var(--f);cursor:pointer;transition:transform .4s var(--e),background .3s}
+.go{height:55px;margin-top:10px;border:0;border-radius:14px;background:var(--g);color:#fff;font:600 17px var(--f);cursor:pointer;transition:transform .4s var(--e),background .3s}
 .go:hover{transform:translateY(-3px);background:#9db98f}
 .go:disabled{opacity:.8;cursor:default;transform:none}
 .go.sent{background:var(--g)}
