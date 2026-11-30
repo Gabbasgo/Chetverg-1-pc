@@ -163,8 +163,16 @@ form{display:flex;flex-direction:column;gap:12px}
 .go:hover{transform:translateY(-3px);background:#9db98f}
 .go:disabled{opacity:.8;cursor:default;transform:none}
 .go.sent{background:var(--g)}
-.form-status{display:none;margin:0;font:400 14px/1.4 var(--f);color:var(--g)}
-.form-status.visible{display:block}
+.form-status{
+    display:none;
+    margin:8px 0 0;
+    font:400 14px/1.4 var(--f);
+    color:var(--g);
+}
+
+.form-status.visible{
+    display:block;
+}
 .ok{display:none;height:68px;border-radius:14px;background:var(--g);align-items:center;justify-content:center;font-weight:500}
 .fd{height:1px;margin:0 60px;background:#6C6C6C}
 .ft{padding:36px 60px 50px;font-size:13px;font-weight:300;opacity:.8;line-height:1.5}
