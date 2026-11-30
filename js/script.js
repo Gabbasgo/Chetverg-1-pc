@@ -171,8 +171,10 @@ phoneInput.addEventListener("blur", function() {
             form.reset();
             submitButton.textContent = "Заявка отправлена";
             submitButton.classList.add("sent");
-            formStatus.textContent = "Спасибо! Мы скоро свяжемся с вами.";
-            formStatus.classList.add("visible");
+            setTimeout(function() {
+    formStatus.classList.remove("visible");
+    formStatus.textContent = "";
+}, 2500);
 
             setTimeout(function() {
                 submitButton.textContent = "Получить расчёт";
