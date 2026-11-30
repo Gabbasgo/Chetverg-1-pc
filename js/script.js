@@ -30,7 +30,7 @@ fit();addEventListener("resize",fit);
 /* floating header */
 var fh=document.getElementById("fh");
 function fhUpdate(){fh.classList.toggle("show",scrollY>document.querySelector(".hero").offsetHeight*.1)}
-addEventListener("scroll",fhUpdate,{passive:true});fhUpdate();
+Listener("scroll",fhUpdate,{passive:true});fhUpdate();
 /* project page */
 var pj=document.getElementById("pj"),pos=[{p:"50% 50%",s:1.7},{p:"15% 40%",s:1.9},{p:"85% 60%",s:1.8},{p:"30% 80%",s:2},{p:"70% 25%",s:1.8}],sp=[5,3,4,7,5];
 var cur=0;
@@ -44,7 +44,7 @@ function openP(n){var d=P[n-1];if(!d)return;if(!cur)sy=scrollY;cur=n;
 function closeP(){if(!cur)return;cur=0;document.body.classList.remove("dt");document.title="Бюро «Четверг»";
  var s=document.documentElement.style;s.scrollBehavior="auto";scrollTo(0,sy);s.scrollBehavior="";obs();frame()}
 function route(){var m=/^#project-(\d)$/.exec(location.hash);if(m&&P[m[1]-1]){if(cur!=+m[1])openP(+m[1])}else closeP()}
-addEventListener("hashchange",route);route();
+Listener("hashchange",route);route();
 document.getElementById("bk").onclick=function(){closeP();try{if(location.hash)history.replaceState(null,"",location.href.split("#")[0])}catch(e){}};
 document.querySelectorAll(".pc").forEach(function(b){b.onclick=function(){openP(+b.dataset.n);try{history.pushState(null,"","#project-"+b.dataset.n)}catch(e){}}});
 /* squares: light up one by one, top to bottom */
@@ -169,9 +169,14 @@ phoneInput.addEventListener("blur", function() {
             }
 
             form.reset();
-            submitButton.textContent = "Заявка отправлена";
-            submitButton.classList.add("sent");
-            setTimeout(function() {
+
+submitButton.textContent = "Заявка отправлена";
+submitButton.classList.add("sent");
+
+formStatus.textContent = "Спасибо! Мы скоро свяжемся с вами.";
+formStatus.classList.add("visible");
+
+setTimeout(function() {
     formStatus.classList.remove("visible");
     formStatus.textContent = "";
 }, 2500);
