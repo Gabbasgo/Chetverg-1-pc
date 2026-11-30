@@ -86,9 +86,7 @@ var fileClear = document.getElementById("fileClear");
 var phoneInput = form.querySelector('[name="fi-sender-phone"]');
 var nameInput = form.querySelector('[name="fi-sender-firstName"]');
 
-var forminit = new Forminit();
-var FORM_ID = "s1m4qo2qifu";
-
+var FORM_ENDPOINT = "https://formsubmit.app/f/6n7h27zrpp";
 
 // ======================================
 // 1. ПРИКРЕПЛЕНИЕ И УДАЛЕНИЕ ФАЙЛА
@@ -224,11 +222,28 @@ form.onsubmit = async function(e) {
         // Принудительно записываем правильный формат в запрос
         formData.set("fi-sender-phone", normalizedPhone);
 
-        var result = await forminit.submit(FORM_ID, formData);
+        var response = await fetch(FORM_ENDPOINT, {
+    method: "POST",
+    body: formData,
+    headers: {
+        "Accept": "application/json"
+    }
+});
 
-        if (result.error) {
-            throw new Error(result.error.message || "Ошибка отправки");
-        }
+var result = await response.json();
+
+if (!response.ok || !result.ok) {
+    throw new Error(
+        result.error?.message || "Ошибка отправки формы"
+    );
+}
+var result = await response.json();
+
+if (!response.ok || !result.ok) {
+    throw new Error(
+        result.error?.message || "Ошибка отправки формы"
+    );
+}
 
         g.textContent = "Спасибо. Скоро вернёмся!";
         g.classList.add("sent");
@@ -243,7 +258,7 @@ form.onsubmit = async function(e) {
         }, 2000);
 
     } catch (error) {
-        console.error("Forminit error:", error);
+        console.error("FormSubmit error:", error);
 
         g.disabled = false;
         g.textContent = "Получить расчёт";
