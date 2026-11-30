@@ -86,33 +86,39 @@ if (form) {
     var formStatus = form.querySelector(".form-status");
     var FORM_ENDPOINT = "https://formspree.io/f/xwlodnjn";
 
-    function formatRussianPhone(value) {
-        var digits = value.replace(/\\D/g, "");
-        if (!digits) return "";
-        if (digits.startsWith("7") || digits.startsWith("8")) {
-            digits = digits.slice(1);
-        }
-        return "+7" + digits.slice(0, 10);
+  function formatRussianPhone(value) {
+    var digits = value.replace(/\D/g, "");
+
+    if (!digits) return "";
+
+    if (digits.startsWith("7") || digits.startsWith("8")) {
+        digits = digits.slice(1);
     }
 
-    phoneInput.addEventListener("input", function() {
-        this.value = formatRussianPhone(this.value);
-        var digits = this.value.replace(/\\D/g, "");
-        this.setCustomValidity(
-            digits.length === 11 && digits.startsWith("7")
-                ? ""
-                : "Введите корректный номер из 11 цифр."
-        );
-    });
+    return "+7" + digits.slice(0, 10);
+}
 
-    phoneInput.addEventListener("blur", function() {
-        var digits = this.value.replace(/\\D/g, "");
-        this.setCustomValidity(
-            digits.length === 11 && digits.startsWith("7")
-                ? ""
-                : "Введите корректный номер из 11 цифр."
-        );
-    });
+phoneInput.addEventListener("input", function() {
+    this.value = formatRussianPhone(this.value);
+
+    var digits = this.value.replace(/\D/g, "");
+
+    this.setCustomValidity(
+        digits.length === 11 && digits.startsWith("7")
+            ? ""
+            : "Введите корректный номер из 11 цифр."
+    );
+});
+
+phoneInput.addEventListener("blur", function() {
+    var digits = this.value.replace(/\D/g, "");
+
+    this.setCustomValidity(
+        digits.length === 11 && digits.startsWith("7")
+            ? ""
+            : "Введите корректный номер из 11 цифр."
+    );
+});
 
     nameInput.addEventListener("input", function() {
         var start = this.selectionStart;
@@ -129,7 +135,7 @@ if (form) {
     form.addEventListener("submit", async function(e) {
         e.preventDefault();
 
-        var digits = phoneInput.value.replace(/\\D/g, "");
+        var digits = phoneInput.value.replace(/\D/g, "");
         if (digits.length !== 11 || !digits.startsWith("7")) {
             phoneInput.setCustomValidity("Введите корректный номер из 10 цифр.");
             phoneInput.reportValidity();
