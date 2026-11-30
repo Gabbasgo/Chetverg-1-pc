@@ -155,13 +155,16 @@ html.intro{overflow:hidden}html.intro .hcv{opacity:1}html.intro .hlg,html.intro 
 .ms a{display:flex;align-items:center;justify-content:center;height:54px;border-radius:14px;background:#fff;color:var(--d);font:500 16px var(--f);padding:0 14px;text-align:center;white-space:nowrap;transition:background .3s,color .3s,transform .4s var(--e)}
 .ms .b4{grid-column:1/-1;height:52px}
 .ms a:hover{background:var(--g);color:#fff;transform:translateY(-3px)}
-form{display:flex;flex-direction:column;gap:20px}
-.in1{height:84px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;font:300 15px var(--f);padding:0 26px;width:100%;transition:border-color .3s,background .3s}
-.in1::placeholder{color:#fff;opacity:.9}.in1:focus{border-color:var(--g);background:rgba(144,173,129,.08);outline:none}
-.row{display:flex;gap:12px;align-items:center}.row .in1{height:62px;border-radius:14px;min-width:0;width:auto;flex:1;text-align:center}.row em{font-style:normal;font-size:14px}
-.fl{display:flex;align-items:center;gap:12px;height:62px;border:2px solid #fff;border-radius:14px;padding:0 18px 0 16px;font-size:13px;white-space:nowrap;line-height:1.1;cursor:pointer;transition:border-color .3s,color .3s}.fl:hover{border-color:var(--g);color:var(--g)}
-.fl input{display:none}.fl svg{flex:none;width:32px;height:32px;margin-left:-2px;stroke:currentColor;fill:none;stroke-width:1.7}
-.go{height:68px;border:0;border-radius:14px;background:var(--g);color:#fff;font:600 17px var(--f);cursor:pointer;transition:transform .4s var(--e),background .3s}.go:hover{transform:translateY(-3px);background:#9db98f}
+form{display:flex;flex-direction:column;gap:12px}
+.in1{height:54px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;font:300 15px var(--f);padding:0 22px;width:100%;transition:border-color .3s,background .3s}
+.in1::placeholder{color:#fff;opacity:.9}
+.in1:focus{border-color:var(--g);background:rgba(144,173,129,.08);outline:none}
+.go{height:60px;margin-top:8px;border:0;border-radius:14px;background:var(--g);color:#fff;font:600 17px var(--f);cursor:pointer;transition:transform .4s var(--e),background .3s}
+.go:hover{transform:translateY(-3px);background:#9db98f}
+.go:disabled{opacity:.8;cursor:default;transform:none}
+.go.sent{background:var(--g)}
+.form-status{display:none;margin:0;font:400 14px/1.4 var(--f);color:var(--g)}
+.form-status.visible{display:block}
 .ok{display:none;height:68px;border-radius:14px;background:var(--g);align-items:center;justify-content:center;font-weight:500}
 .fd{height:1px;margin:0 60px;background:#6C6C6C}
 .ft{padding:36px 60px 50px;font-size:13px;font-weight:300;opacity:.8;line-height:1.5}
@@ -216,56 +219,6 @@ body.dt #site{display:none}body.dt #pj{display:block;animation:up .8s var(--e) b
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ld{opacity:1;transform:none}.sh{clip-path:none}html{scroll-behavior:auto}}
 .hbtn:hover {
   background-color: #D09372 !important;}
-/* ======================================
-   ПОЛЕ ПРИКРЕПЛЕНИЯ ФАЙЛА
-====================================== */
-
-/* Кнопка-крестик скрыта по умолчанию */
-.fl .file-clear {
-    display: none;
-    align-items: center;
-    justify-content: center;
-
-    width: 32px;
-    height: 32px;
-    padding: 0;
-
-    border: 0;
-    background: transparent;
-    color: currentColor;
-
-    cursor: pointer;
-    flex: none;
-}
-
-/* Размер иконки крестика */
-.fl .file-clear svg {
-    width: 24px;
-    height: 24px;
-
-    margin: 0;
-
-    stroke: currentColor;
-    stroke-width: 1.7;
-    fill: none;
-
-    transition: transform 0.3s ease;
-}
-
-/* Небольшая анимация при наведении */
-.fl .file-clear:hover svg {
-    transform: rotate(90deg);
-}
-
-/* Когда файл прикреплён — скрепка исчезает */
-.fl.has-file .file-icon {
-    display: none;
-}
-
-/* Когда файл прикреплён — появляется крестик */
-.fl.has-file .file-clear {
-    display: flex;
-}
 /* Заголовки портфолио и дополнительных проектов */
 .ph .hd{
   font-size: 135px;
