@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ 
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+
+  // Пользователь вручную выбрал компьютерную версию
+  if (params.get("desktop") === "1") return;
+
+  // Определяем мобильный экран
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+  if (isMobile) {
+    const url = new URL(window.location.href);
+    url.hostname = "m.ab-chetverg.ru";
+    url.searchParams.delete("mobile");
+    url.searchParams.delete("desktop");
+
+    window.location.replace(url.toString());
+  }
+})();
+</script>
+ 
 <script src="js/init.js"></script>
 <title>Бюро «Четверг» — архитектурные концепции благоустройства</title>
 <link rel="stylesheet" href="css/style.css"></head><body>
